@@ -25,7 +25,10 @@ window.ETER_PREVIEW_DATA = {
     { id: 'ETR-017', disciplina: 'Pole sport', profe: 'Sabri', dia: 'sábado', inicio: '10:30', fin: '11:30', nivel: 'inicial', cupo: 8, fijas: 3, prueba: true },
     { id: 'ETR-018', disciplina: 'Funcional', profe: 'Ara', dia: 'sábado', inicio: '10:30', fin: '11:30', nivel: '', cupo: 12, fijas: 4, prueba: true },
     { id: 'ETR-019', disciplina: 'Pole sport', profe: 'Ara', dia: 'sábado', inicio: '11:30', fin: '12:30', nivel: 'multi nivel', cupo: 8, fijas: 6, prueba: true },
-    { id: 'ETR-020', disciplina: 'Acro infantil', profe: 'Ludmila', dia: 'sábado', inicio: '11:30', fin: '12:30', nivel: '', cupo: 12, fijas: 4, prueba: true }
+    { id: 'ETR-020', disciplina: 'Acro infantil', profe: 'Ludmila', dia: 'sábado', inicio: '11:30', fin: '12:30', nivel: '', cupo: 12, fijas: 4, prueba: true },
+    { id: 'ETR-021', disciplina: 'Pole sport', profe: 'Caro', dia: 'martes', inicio: '18:00', fin: '19:00', nivel: '', cupo: 8, fijas: 3, prueba: true },
+    { id: 'ETR-022', disciplina: 'Pole sport', profe: 'Caro', dia: 'jueves', inicio: '09:00', fin: '10:00', nivel: '', cupo: 8, fijas: 4, prueba: true },
+    { id: 'ETR-023', disciplina: 'Yoga Aereo', profe: 'Caro', dia: 'jueves', inicio: '10:00', fin: '11:00', nivel: '', cupo: 6, fijas: 0, prueba: true }
   ],
   precios: [
     { disciplina: 'Pole sport', plan: '1 vez por semana', precio: 45000 },
