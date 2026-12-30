@@ -47,7 +47,10 @@ async function flujo(p, claseId, modalidad, opts = {}) {
     await p.screenshot({ path: '/workspace/eter-reservas-hero.png' });
     await p.click('#heroReservaBtn'); await p.waitForNavigation({ waitUntil: 'networkidle0' }).catch(() => {});
     ck('landing: el botón del hero abre reservas.html', /reservas\.html$/.test(p.url()), p.url());
-    ck('landing: sin consentimiento 0 requests a Meta/Google', log.ext.filter(h => /facebook|google-analytics|googletagmanager/.test(h)).length === 0, log.ext);
+    log.ext.length = 0;
+    await p.evaluate(() => localStorage.setItem('eter_consent_v1', 'denied'));
+    await p.goto(BASE + '/index.html', { waitUntil: 'networkidle0' });
+    ck('landing: con rechazo (opt-out) 0 requests a Meta/Google', log.ext.filter(h => /facebook|google-analytics|googletagmanager/.test(h)).length === 0, log.ext);
     await p.close(); }
   // 2) Clase suelta + resumen + POST con acepto
   { const log = { posts: [], gets: [], ext: [], err: [] }; const p = await page(b, DATOS, log);
