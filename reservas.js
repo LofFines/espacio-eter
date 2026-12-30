@@ -44,7 +44,7 @@
   var pesos = function (n) { return '$' + Number(n).toLocaleString('es-AR'); };
 
   // ---------- Eventos de medición (solo con consentimiento, sin datos personales) ----------
-  function consent() { try { return localStorage.getItem('eter_consent_v1') === 'granted'; } catch (_) { return false; } }
+  function consent() { try { return localStorage.getItem('eter_consent_v1') !== 'denied'; } catch (_) { return true; } }
   function track(meta, ga, params) {
     params = params || {};
     if (PREVIEW) { log('evento → Meta: ' + meta + ' · GA4: ' + ga + ' ' + JSON.stringify(params)); return; }

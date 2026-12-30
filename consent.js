@@ -1,10 +1,11 @@
 /*
- * Consentimiento de cookies de Espacio Éter.
+ * Consentimiento de cookies de Espacio Éter (opt-out).
  * - Guarda la elección en localStorage: eter_consent_v1 = 'granted' | 'denied' y eter_consent_v1_fecha (ISO).
- * - Sin elección o con 'denied' no se carga ningún script de Meta ni de Google (pixel.js y ga4.js salen sin hacer nada).
- * - Al aceptar, se inyectan pixel.js y ga4.js (que ahora sí corren: PageView + page_view con Consent Mode granted).
- * - «Configurar cookies» (botón [data-consent-open] en el pie) reabre el banner. Si alguien que había aceptado
- *   rechaza, se guarda 'denied' y se recarga la página para que no quede nada cargado.
+ * - Medición activa por defecto (salvo que la persona elija «Rechazar»): con 'denied' no se carga ningún
+ *   script de Meta ni de Google (pixel.js y ga4.js salen sin hacer nada) ni se envía aviso a Meta CAPI.
+ * - «Configurar cookies» (botón [data-consent-open] en el pie) reabre el banner. Si alguien rechaza,
+ *   se guarda 'denied' y se recarga la página para que no quede nada cargado. Si vuelve a aceptar,
+ *   se inyectan pixel.js y ga4.js.
  */
 (function () {
   'use strict';
@@ -24,8 +25,8 @@
     box.setAttribute('aria-describedby', 'eterConsentText');
     box.hidden = true;
     box.innerHTML =
-      // Si reservás y aceptaste, al confirmarse la reserva se le avisa a Meta con el WhatsApp cifrado (hash SHA-256).
-      '<p id="eterConsentText">Usamos cookies de Meta y Google Analytics para medir visitas, anuncios y reservas (con tu WhatsApp cifrado), solo si aceptás. ' +
+      // Si reservás y no rechazaste, al confirmarse la reserva se le avisa a Meta con el WhatsApp cifrado (hash SHA-256).
+      '<p id="eterConsentText">Usamos cookies de Meta y Google Analytics para medir visitas, anuncios y reservas (con tu WhatsApp cifrado). Podés rechazarlas cuando quieras. ' +
       '<a href="privacidad.html">Más info</a></p>' +
       '<div class="eter-consent-btns">' +
       '<button type="button" data-consent="denied">Rechazar</button>' +
@@ -65,8 +66,8 @@
     var prev = get();
     set(v);
     close();
-    if (v === 'granted' && prev !== 'granted') { load('pixel.js'); load('ga4.js'); }
-    if (v === 'denied' && prev === 'granted') location.reload();
+    if (v === 'granted' && prev === 'denied') { load('pixel.js'); load('ga4.js'); }
+    if (v === 'denied' && prev !== 'denied') location.reload();
   }
 
   document.addEventListener('click', function (e) {

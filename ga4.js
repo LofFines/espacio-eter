@@ -4,15 +4,16 @@
  * Los eventos previos quedan en dataLayer y se envían cuando carga.
  *  - page_view: automático (config). page_location no se reescribe: las UTMs salen de la URL.
  *  - clic_whatsapp: al tocar cualquier link de WhatsApp (mismo criterio que el Contact del píxel).
+ *  - clic_reservas: al tocar los links hacia reservas.html (hero o grilla).
  *  - eligio_horario: al elegir un horario en la grilla (equivale al ViewContent del píxel).
- * Consentimiento: solo corre si localStorage.eter_consent_v1 === 'granted' (consent.js lo inyecta al
- * aceptar). Consent Mode v2: como gtag no se carga nunca sin consentimiento, el 'default' (todo
- * denied) y el 'update' (granted) van juntos acá, en ese orden, antes de cualquier config.
+ * Consentimiento: corre por defecto salvo que localStorage.eter_consent_v1 === 'denied' (opt-out).
+ * Consent Mode v2: cuando no fue rechazado, el 'default' y el 'update' (granted) van juntos acá,
+ * en ese orden, antes de cualquier config. Si el usuario elige «Rechazar», gtag no se carga nunca.
  * Sin PII, sin value ni currency, y link_url sin el texto del mensaje.
  */
 (function () {
   'use strict';
-  try { if (localStorage.getItem('eter_consent_v1') !== 'granted') return; } catch (_) { return; }
+  try { if (localStorage.getItem('eter_consent_v1') === 'denied') return; } catch (_) {}
   if (window.__eterGa) return; window.__eterGa = true;
   var GA_ID = 'G-ZPMV7H6E9J';
   var WA_RE = /^(https?:\/\/(wa\.me|api\.whatsapp\.com|(www\.)?whatsapp\.com)\/|whatsapp:\/\/)/i;
@@ -49,6 +50,14 @@
       window.gtag('event', 'clic_whatsapp', {
         content_name: a.getAttribute('data-wa-origen') || 'whatsapp',
         content_category: a.getAttribute('data-wa-clase') || 'sin-clase',
+        link_url: linkSinTexto(a.getAttribute('href')),
+        transport_type: 'beacon'
+      });
+      return;
+    }
+    if (a && a.hasAttribute('data-reserva-origen')) {
+      window.gtag('event', 'clic_reservas', {
+        content_name: a.getAttribute('data-reserva-origen') || 'reservas',
         link_url: linkSinTexto(a.getAttribute('href')),
         transport_type: 'beacon'
       });
